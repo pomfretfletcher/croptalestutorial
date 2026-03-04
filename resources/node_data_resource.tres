@@ -1,0 +1,6 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://bp4mf1c8b4g1f"]
+
+[ext_resource type="Script" uid="uid://d2mov3vv4akex" path="res://resources/node_data_resource.gd" id="1_vqqva"]
+
+[resource]
+script = ExtResource("1_vqqva")

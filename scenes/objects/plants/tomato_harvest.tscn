@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://64vr2qk6jdny"]
+
+[ext_resource type="Texture2D" uid="uid://c43f6qgjrrpvo" path="res://assets/game/objects/plants.png" id="1_mts3v"]
+[ext_resource type="PackedScene" uid="uid://bwmjw52gwe4jx" path="res://scenes/components/collectable_component.tscn" id="2_po2op"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_axu4e"]
+radius = 6.0827627
+
+[node name="TomatoItem" type="Sprite2D"]
+y_sort_enabled = true
+texture = ExtResource("1_mts3v")
+hframes = 6
+vframes = 2
+frame = 11
+
+[node name="CollectableComponent" parent="." instance=ExtResource("2_po2op")]
+collectable_name = "tomato"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectableComponent"]
+shape = SubResource("CircleShape2D_axu4e")
+debug_color = Color(0, 0.6, 0, 0.41960785)

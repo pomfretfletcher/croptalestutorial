@@ -1,0 +1,40 @@
+[gd_scene load_steps=9 format=3 uid="uid://dkknia4bn2dbj"]
+
+[ext_resource type="Script" uid="uid://cdnrd4ygsma1x" path="res://scenes/objects/plants/tomato.gd" id="1_i4hd5"]
+[ext_resource type="Texture2D" uid="uid://c43f6qgjrrpvo" path="res://assets/game/objects/plants.png" id="1_mts3v"]
+[ext_resource type="PackedScene" uid="uid://b87md65tdqpci" path="res://scenes/components/growth_cycle_component.tscn" id="2_vn5rf"]
+[ext_resource type="PackedScene" uid="uid://dvpmkgoe6lkad" path="res://scenes/objects/plants/flowering_particles.tscn" id="3_i4hd5"]
+[ext_resource type="PackedScene" uid="uid://5ds128hed3v7" path="res://scenes/objects/plants/watering_particles.tscn" id="4_huvgt"]
+[ext_resource type="PackedScene" uid="uid://cic6yx60atv40" path="res://scenes/components/hurt_component.tscn" id="5_83wcf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tixv0"]
+atlas = ExtResource("1_mts3v")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wpajg"]
+size = Vector2(13, 7)
+
+[node name="Tomato" type="Node2D"]
+script = ExtResource("1_i4hd5")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -5)
+texture = SubResource("AtlasTexture_tixv0")
+hframes = 6
+vframes = 2
+frame = 7
+
+[node name="GrowthCycleComponent" parent="." instance=ExtResource("2_vn5rf")]
+
+[node name="FloweringParticles" parent="." instance=ExtResource("3_i4hd5")]
+y_sort_enabled = true
+position = Vector2(0, -4)
+
+[node name="WateringParticles" parent="." instance=ExtResource("4_huvgt")]
+position = Vector2(0, -4)
+
+[node name="HurtComponent" parent="." instance=ExtResource("5_83wcf")]
+tool = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtComponent"]
+position = Vector2(0.5, -1.5)
+shape = SubResource("RectangleShape2D_wpajg")

@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://bjuxth1x4ji4w"]
+
+[ext_resource type="Texture2D" uid="uid://ca4jd7shi4053" path="res://assets/game/objects/grass_biome_decor.png" id="1_bcctm"]
+[ext_resource type="PackedScene" uid="uid://bwmjw52gwe4jx" path="res://scenes/components/collectable_component.tscn" id="2_e2a05"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5rqd"]
+atlas = ExtResource("1_bcctm")
+region = Rect2(80, 32, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e2a05"]
+radius = 8.062258
+
+[node name="Log" type="Sprite2D"]
+y_sort_enabled = true
+position = Vector2(0, -4)
+texture = SubResource("AtlasTexture_s5rqd")
+
+[node name="CollectableComponent" parent="." instance=ExtResource("2_e2a05")]
+collectable_name = "log"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectableComponent"]
+shape = SubResource("CircleShape2D_e2a05")
+debug_color = Color(0.2220779, 0.62744343, 0.35544053, 0.41960785)

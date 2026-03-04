@@ -1,0 +1,42 @@
+[gd_scene load_steps=10 format=3 uid="uid://cwxrswj062ib4"]
+
+[ext_resource type="Script" uid="uid://dh7ni4aegsyds" path="res://scenes/objects/plants/corn.gd" id="1_hgaca"]
+[ext_resource type="Texture2D" uid="uid://c43f6qgjrrpvo" path="res://assets/game/objects/plants.png" id="1_lfpcd"]
+[ext_resource type="PackedScene" uid="uid://cic6yx60atv40" path="res://scenes/components/hurt_component.tscn" id="2_hm4is"]
+[ext_resource type="PackedScene" uid="uid://5ds128hed3v7" path="res://scenes/objects/plants/watering_particles.tscn" id="3_aphyd"]
+[ext_resource type="PackedScene" uid="uid://dvpmkgoe6lkad" path="res://scenes/objects/plants/flowering_particles.tscn" id="3_ofjf8"]
+[ext_resource type="PackedScene" uid="uid://b87md65tdqpci" path="res://scenes/components/growth_cycle_component.tscn" id="5_q3ekf"]
+[ext_resource type="PackedScene" uid="uid://bb7qxpw10p6r2" path="res://scenes/components/save_data_component.tscn" id="7_q3ekf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aphyd"]
+atlas = ExtResource("1_lfpcd")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ofjf8"]
+size = Vector2(13, 8)
+
+[node name="Corn" type="Node2D"]
+position = Vector2(0, 2)
+script = ExtResource("1_hgaca")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-0.5, -5)
+texture = SubResource("AtlasTexture_aphyd")
+hframes = 6
+vframes = 2
+frame = 1
+
+[node name="WateringParticles" parent="." instance=ExtResource("3_aphyd")]
+
+[node name="FloweringParticles" parent="." instance=ExtResource("3_ofjf8")]
+
+[node name="GrowthCycleComponent" parent="." instance=ExtResource("5_q3ekf")]
+
+[node name="HurtComponent" parent="." instance=ExtResource("2_hm4is")]
+y_sort_enabled = true
+tool = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtComponent"]
+position = Vector2(-1, -2)
+shape = SubResource("RectangleShape2D_ofjf8")
+
+[node name="SaveDataComponent" parent="." instance=ExtResource("7_q3ekf")]

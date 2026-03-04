@@ -1,0 +1,47 @@
+[gd_scene load_steps=10 format=3 uid="uid://s0qucwb60ntb"]
+
+[ext_resource type="Shader" uid="uid://ipy48pyarpvt" path="res://scenes/objects/shake.gdshader" id="1_f4wgc"]
+[ext_resource type="Texture2D" uid="uid://ca4jd7shi4053" path="res://assets/game/objects/grass_biome_decor.png" id="1_wjqkr"]
+[ext_resource type="Script" uid="uid://c6onjdryqn2we" path="res://scenes/objects/trees/tree.gd" id="2_wjqkr"]
+[ext_resource type="PackedScene" uid="uid://cic6yx60atv40" path="res://scenes/components/hurt_component.tscn" id="3_6vpey"]
+[ext_resource type="PackedScene" uid="uid://cno7k1gl6ebx7" path="res://scenes/components/damage_component.tscn" id="4_0ia52"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f4wgc"]
+resource_local_to_scene = true
+shader = ExtResource("1_f4wgc")
+shader_parameter/shake_intensity = 0.0
+shader_parameter/shake_speed = 20.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xyb6m"]
+atlas = ExtResource("1_wjqkr")
+region = Rect2(16, 0, 32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_au4vd"]
+radius = 5.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_au4vd"]
+size = Vector2(16, 21)
+
+[node name="LargeTree" type="Sprite2D"]
+y_sort_enabled = true
+material = SubResource("ShaderMaterial_f4wgc")
+position = Vector2(0, -2)
+texture = SubResource("AtlasTexture_xyb6m")
+offset = Vector2(0, -11)
+script = ExtResource("2_wjqkr")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("CircleShape2D_au4vd")
+
+[node name="HurtComponent" parent="." instance=ExtResource("3_6vpey")]
+tool = 1
+
+[node name="HurtComponentCollisionShape2D" type="CollisionShape2D" parent="HurtComponent"]
+position = Vector2(0, -8.5)
+shape = SubResource("RectangleShape2D_au4vd")
+debug_color = Color(0.725117, 0.25928858, 0.979346, 0.44313726)
+
+[node name="DamageComponent" parent="." instance=ExtResource("4_0ia52")]
+max_damage = 5

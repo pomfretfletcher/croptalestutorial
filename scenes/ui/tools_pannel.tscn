@@ -1,0 +1,98 @@
+[gd_scene load_steps=13 format=3 uid="uid://ldcgbd25p053"]
+
+[ext_resource type="Theme" uid="uid://dp6fpoey6hpa3" path="res://scenes/ui/game_ui_theme.tres" id="1_pr2sd"]
+[ext_resource type="Script" uid="uid://cjpgtrqo25fw2" path="res://scenes/ui/tools_pannel.gd" id="2_etoy5"]
+[ext_resource type="Texture2D" uid="uid://dys8ggviw6dyd" path="res://assets/game/objects/tools_and_materials.png" id="2_vqbic"]
+[ext_resource type="Texture2D" uid="uid://c43f6qgjrrpvo" path="res://assets/game/objects/plants.png" id="3_hhm4v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hhm4v"]
+atlas = ExtResource("2_vqbic")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_etoy5"]
+load_path = "res://.godot/imported/tools_and_materials.png-168559e61d664260b583f0977d5440e9.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lhmum"]
+atlas = SubResource("CompressedTexture2D_etoy5")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kwuyx"]
+load_path = "res://.godot/imported/tools_and_materials.png-168559e61d664260b583f0977d5440e9.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bt4rg"]
+atlas = SubResource("CompressedTexture2D_kwuyx")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4qah"]
+atlas = ExtResource("3_hhm4v")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_aeamv"]
+load_path = "res://.godot/imported/plants.png-316819777ae42cfaa6f0fe71ff907259.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kfu4"]
+atlas = SubResource("CompressedTexture2D_aeamv")
+region = Rect2(0, 16, 16, 16)
+
+[node name="ToolsPannel" type="PanelContainer"]
+offset_right = 26.0
+offset_bottom = 26.0
+theme = ExtResource("1_pr2sd")
+theme_type_variation = &"DarkWoodPanel"
+script = ExtResource("2_etoy5")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="ToolAxe" type="Button" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+focus_mode = 1
+theme_type_variation = &"ToolButton"
+icon = SubResource("AtlasTexture_hhm4v")
+icon_alignment = 1
+
+[node name="ToolHoe" type="Button" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+focus_mode = 1
+theme_type_variation = &"ToolButton"
+icon = SubResource("AtlasTexture_lhmum")
+icon_alignment = 1
+
+[node name="ToolCan" type="Button" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+focus_mode = 1
+theme_type_variation = &"ToolButton"
+icon = SubResource("AtlasTexture_bt4rg")
+icon_alignment = 1
+
+[node name="ToolCorn" type="Button" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+focus_mode = 1
+theme_type_variation = &"ToolButton"
+icon = SubResource("AtlasTexture_m4qah")
+icon_alignment = 1
+
+[node name="ToolTomato" type="Button" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+focus_mode = 1
+theme_type_variation = &"ToolButton"
+icon = SubResource("AtlasTexture_5kfu4")
+icon_alignment = 1
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/ToolAxe" to="." method="_on_tool_axe_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/ToolHoe" to="." method="_on_tool_hoe_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/ToolCan" to="." method="_on_tool_can_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/ToolCorn" to="." method="_on_tool_corn_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/ToolTomato" to="." method="_on_tool_tomato_pressed"]
